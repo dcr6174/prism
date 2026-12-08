@@ -3,16 +3,44 @@ const { $, h, toast } = UI; const U = PrismU;
 let S, TAB;
 const isPage = (t) => /^https?:/.test((t && t.url) || '');
 const ctx = async () => ({ tab: TAB, page: isPage(TAB), input: '' });
+let PAL;
+const syncView = () => { const searching = !!$('#q').value.trim() || !$('#catHead').hidden; $('#searchView').hidden = !searching; $('#browseView').hidden = searching; };
+const CATS = [
+  ['Tabs', 'tabs', ['Tabs & sessions', 'Tabs round 2']],
+  ['This page', 'page', ['Page tools', 'Reading & capture', 'Reading extras', 'Language & access', 'Comfort']],
+  ['Focus', 'focus', ['Focus & blocking', 'Focus / ADHD']],
+  ['Writing & AI', 'pen', ['AI, no keys', 'Clipboard & snippets', 'Gmail helpers', 'Keyboard']],
+  ['Files & PDF', 'folder', ['PDF (local)', 'Downloads', 'Recording']],
+  ['Dev & QA', 'code', ['QA / dev kit']],
+  ['Video', 'play', ['Video & lectures', 'YouTube']],
+  ['Everyday', 'bag', ['India daily life', 'Shopping', 'Job-hunt copilot', 'Students & research', 'Multi-account']],
+  ['Safety', 'shield', ['Privacy', 'Trust & safety', 'Lost work & nags', 'New tab + launcher']],
+];
+const catActions = (groups) => PRISM_ACTIONS.filter(a => (a.feature === 'core' || S.on[a.feature]) && (!a.page || isPage(TAB)) && groups.includes(Palette.groupOf(a.feature)));
+const showCat = ([name, , groups]) => {
+  const acts = catActions(groups);
+  $('#catName').textContent = name; $('#catCount').textContent = acts.length + ' actions'; $('#catHead').hidden = false; $('#q').value = '';
+  PAL.show(acts.map(a => ({ kind: 'action', title: a.label, sub: Palette.descOf(a.feature), action: a }))); syncView(); $('#q').focus();
+};
+const closeCat = () => { $('#catHead').hidden = true; PAL.clear(); syncView(); $('#q').focus(); };
 (async () => {
+  UI.icons();
   S = await UI.theme();
   [TAB] = await chrome.tabs.query({ active: true, currentWindow: true });
   const q = $('#q');
-  Palette.bind(q, $('#results'), S, ctx, (r, it) => { if (r) toast(r); if (it && it.action && it.action.close) setTimeout(() => window.close(), 250); if (it && (it.kind === 'tab' || it.url)) window.close(); });
+  PAL = Palette.bind(q, $('#results'), S, ctx, (r, it) => { if (r) toast(r); if (it && it.action && it.action.close) setTimeout(() => window.close(), 250); if (it && (it.kind === 'tab' || it.url)) window.close(); });
+  q.addEventListener('input', () => { if (q.value.trim()) $('#catHead').hidden = true; syncView(); });
+  q.addEventListener('keydown', (e) => { if (e.key === 'Escape') { e.preventDefault(); $('#catHead').hidden = true; setTimeout(syncView); } });
+  $('#catBack').onclick = closeCat;
   q.focus();
-  $('#tabs').onclick = (e) => { const t = e.target.closest('button')?.dataset.t; if (!t) return; document.querySelectorAll('#tabs button').forEach(b => { b.classList.toggle('on', b.dataset.t === t); b.setAttribute('aria-selected', b.dataset.t === t); }); document.querySelectorAll('[data-p]').forEach(s => s.hidden = s.dataset.p !== t); };
+  const tabs = [...document.querySelectorAll('#tabs button')];
+  const pick = (t) => { tabs.forEach(b => { const on = b.dataset.t === t; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1; }); document.querySelectorAll('[data-p]').forEach(s => s.hidden = s.dataset.p !== t); };
+  $('#tabs').onclick = (e) => { const t = e.target.closest('button')?.dataset.t; if (t) pick(t); };
+  $('#tabs').onkeydown = (e) => { const i = tabs.indexOf(document.activeElement); if (i < 0 || !['ArrowLeft', 'ArrowRight'].includes(e.key)) return; const n = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length]; pick(n.dataset.t); n.focus(); e.preventDefault(); };
+  pick('home');
   $('#opt').onclick = e => { e.preventDefault(); chrome.runtime.openOptionsPage(); };
   $('#tools').onclick = e => { e.preventDefault(); chrome.tabs.create({ url: chrome.runtime.getURL('pages/tools/tools.html') }); };
-  $('#featureCount').textContent = PRISM_FEATURES.filter(f => S.on[f.id]).length + ' / 160 on';
+  $('#featureCount').textContent = PRISM_FEATURES.filter(f => S.on[f.id]).length + ' of ' + PRISM_FEATURES.length + ' on';
   home().catch(e => { console.warn(e); $('#home').append(h('p', { class:'muted small' }, 'Overview unavailable. Search and other sections still work.')); }); page(); focus(); notes(); accounts();
 })();
 const run = async (a) => {
@@ -27,23 +55,32 @@ async function home() {
   if (website) {
     try { allowed = await chrome.permissions.contains({ origins: [new URL(TAB.url).origin + '/*'] }); } catch (e) { console.warn(e); }
   }
-  const site = h('div', { class:'pp-site' }, h('span', { class:'pp-site-icon', 'aria-hidden':'true' }, website ? (host[0] || '•').toUpperCase() : '✦'), h('div',{class:'grow'},h('strong',{},website ? host : 'Browser page'),h('small',{class:'muted'},website ? (allowed ? 'Page features allowed' : 'Page features need site access') : 'Open a website for page actions')), h('span',{class:'pp-status ' + (allowed ? 'allowed' : '')},allowed ? 'Allowed' : website ? 'Limited' : 'Ready'));
-  box.append(site);
-  const shortcuts = [
-    ['⊞', 'PDF Studio', 'pdf', 'lilac'], ['↗', 'Job tracker', 'jobs', 'peach'],
-    ['⌘', 'QA kit', 'testdata', 'mint'], ['◉', 'Record', 'recorder', 'blue']
-  ];
-  const open = hash => chrome.tabs.create({url:chrome.runtime.getURL('pages/tools/tools.html#' + hash)});
-  box.append(h('div',{class:'grp'},'Jump into'),h('div',{class:'pp-shortcuts'},...shortcuts.map(([icon,label,hash,tone])=>h('button',{class:'pp-shortcut '+tone,onclick:()=>open(hash)},h('span',{class:'pp-shortcut-icon','aria-hidden':'true'},icon),h('span',{},label)))));
-  const favorite = (await PrismStore.get('tools:favorites', [])).filter(x=>typeof x==='string');
-  const recent = (await PrismStore.get('tools:recent', [])).filter(x=>typeof x==='string');
-  const pinned = [...new Set([...favorite,...recent])].filter(x=>x!=='home').slice(0,6);
-  box.append(h('div',{class:'row pp-heading'},h('div',{class:'grp grow'},'Yours'),h('span',{class:'muted small'},favorite.length+' pinned')),
-    pinned.length ? h('div',{class:'chips pp-personal'},...pinned.map(id=>h('button',{class:'chip',onclick:()=>open(id)},favorite.includes(id)?'★ ':'↗ ',id==='pdf'?'PDF Studio':id.replace(/[-_]/g,' ')))) : h('div',{class:'pp-empty'},'Pin a tool from All tools. It will show up here.'));
+  const open = hash => chrome.tabs.create({ url: chrome.runtime.getURL('pages/tools/tools.html#' + hash) });
+  const label = id => id === 'pdf' ? 'PDF Studio' : (id.charAt(0).toUpperCase() + id.slice(1)).replace(/[-_]/g, ' ');
+  const favorite = (await PrismStore.get('tools:favorites', [])).filter(x => typeof x === 'string' && x !== 'home');
+  const recent = (await PrismStore.get('tools:recent', [])).filter(x => typeof x === 'string' && x !== 'home' && !favorite.includes(x));
+  const yours = [...favorite.map(id => [id, 'star']), ...recent.map(id => [id, 'clock'])].slice(0, 6);
+  const head = (title, extra) => h('div', { class: 'pp-h' }, h('h2', {}, title), extra || null);
+
+  // 1. your tools first: favourites, then recent
+  box.append(head('Favourites and recent', favorite.length ? h('span', { class: 'faint small' }, favorite.length + ' pinned') : null));
+  box.append(yours.length
+    ? h('div', { class: 'pp-list' }, ...yours.map(([id, ic]) => h('button', { class: 'pp-row', onclick: () => open(id) }, h('span', { class: 'pp-row-ic' + (ic === 'star' ? ' fav' : '') }, UI.icon(ic, 16)), h('span', { class: 'grow' }, label(id)), UI.icon('arrow', 14))))
+    : h('div', { class: 'pp-empty' }, h('span', {}, 'Star a tool in All tools and it shows up here.'), h('button', { class: 'btn small', onclick: () => open('home') }, 'Browse tools')));
+
+  // 2. categories: every action, one tap away
+  box.append(head('Browse by category'));
+  box.append(h('div', { class: 'pp-cats' }, ...CATS.map(c => { const n = catActions(c[2]).length; return n ? h('button', { class: 'pp-cat', onclick: () => showCat(c) }, UI.icon(c[1], 16), h('span', { class: 'grow' }, c[0]), h('span', { class: 'pp-n' }, String(n))) : null; })));
+
+  // 3. quick actions for where you are
   const fast = [website ? 'Copy clean link' : 'Close duplicate tabs', website ? 'Full-page screenshot' : 'Open saved sessions', website ? 'Save to reading list (offline copy)' : 'Start Pomodoro'];
-  const acts = fast.map(label=>PRISM_ACTIONS.find(a=>a.label===label)).filter(a=>a&&S.on[a.feature]);
-  if (acts.length) box.append(h('div',{class:'grp'},'Quick actions'),h('div',{class:'pp-actions'},...acts.map(a=>h('button',{class:'pp-action',onclick:()=>run(a)},h('span',{},a.label),h('span',{'aria-hidden':'true'},'↗')))));
-  box.append(h('p',{class:'muted small pp-help'},'Search above to reach every available action, tab and bookmark.'));
+  const acts = fast.map(l => PRISM_ACTIONS.find(a => a.label === l)).filter(a => a && S.on[a.feature]);
+  if (acts.length) box.append(head('Quick actions'), h('div', { class: 'pp-list' }, ...acts.map(a => h('button', { class: 'pp-row', onclick: () => run(a) }, h('span', { class: 'grow' }, a.label.replace(/ \(.*\)$/, '')), h('span', { class: 'faint small' }, 'Run')))));
+
+  // 4. where page features stand on this site
+  box.append(h('div', { class: 'pp-site' }, h('span', { class: 'pp-dot' + (allowed ? ' on' : '') , 'aria-hidden': 'true' }),
+    h('span', { class: 'grow pp-site-t' }, website ? host : 'Browser page'),
+    h('span', { class: 'faint small' }, website ? (allowed ? 'Page features on' : 'Page features off here') : 'Open a website for page tools')));
 }
 function page() {
   const box = $('#page');

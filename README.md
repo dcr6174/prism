@@ -11,6 +11,10 @@ Everything stays on your computer. No account, no server, no tracking, no paid A
 | ![Popup](docs/screenshots/popup-light.png) | ![Settings](docs/screenshots/options-dark.png) | ![Jobs](docs/screenshots/tools-jobs.png) |
 | ![Tatkal countdown](docs/screenshots/tatkal-light.png) | ![Search: your apps first](docs/screenshots/newtab-search.png) | ![Live timers](docs/screenshots/live-timers.png) |
 
+| All tools | PDF Studio | Popup search |
+|---|---|---|
+| ![All tools](docs/screenshots/tools-home.png) | ![PDF Studio](docs/screenshots/pdf-studio.png) | ![Popup search](docs/screenshots/popup-search.png) |
+
 Full list: [docs/FEATURES.md](docs/FEATURES.md).
 
 ## What is inside

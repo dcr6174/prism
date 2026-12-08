@@ -19,7 +19,7 @@
     ['attach', 'Attach files', 'Bundle supporting files inside your PDF.', '⊕'],
     ['optimize', 'Optimize structure', 'Resave with compact object streams.', '↓']
   ];
-  T.sec('pdf', { group: 'Files', title: 'PDF Studio', sub: 'A little less paperwork. A lot more possibility.', feature: 'pdftools', async render(b, params) {
+  T.sec('pdf', { group: 'Files', title: 'PDF Studio', sub: 'Merge, split, rotate, watermark and 12 more PDF tools.', feature: 'pdftools', async render(b, params) {
     await T.library('pdf');
     let mode = operations.some(o => o[0] === params.get('mode')) ? params.get('mode') : 'merge';
     let files = [], attachments = [], urls = [], busy = false, disposed = false;
@@ -96,7 +96,7 @@
       state.textContent = mode === 'merge' ? 'Add PDFs and arrange them in order.' : 'Add one PDF to use this tool.';
       state.dataset.error = ''; output.replaceChildren(); urls.forEach(URL.revokeObjectURL); urls = []; drawFiles();
     }
-    const cards = h('div', { class: 'pdf-tool-grid', 'aria-label': 'PDF operations' }, operations.map(([id, name, desc, icon], index) => h('button', { type: 'button', class: 'pdf-tool', 'data-mode': id, 'data-tone': index % 5, onclick: () => { if (busy) return; mode = id; configure(); history.replaceState(null, '', '#pdf?mode=' + id); } }, h('span', { class: 'tool-icon', 'aria-hidden': 'true' }, icon), h('span', {}, h('strong', {}, name), h('small', {}, desc)))));
+    const cards = h('div', { class: 'pdf-tool-grid', 'aria-label': 'PDF operations' }, operations.map(([id, name, desc, icon], index) => h('button', { type: 'button', class: 'pdf-tool', 'data-mode': id, 'data-tone': index % 5, onclick: () => { if (busy) return; mode = id; configure(); history.replaceState(null, '', '#pdf?mode=' + id); if (matchMedia('(max-width: 1100px)').matches) controls.closest('.card')?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth', block: 'start' }); } }, h('span', { class: 'tool-icon', 'aria-hidden': 'true' }, icon), h('span', {}, h('strong', {}, name), h('small', {}, desc)))));
     const categories = {
       All: operations.map(o => o[0]),
       Organize: ['merge','extract','split','remove','reorder','reverse','rotate','blank'],
@@ -118,10 +118,6 @@
       filters.replaceChildren(...Object.keys(categories).map(name=>h('button',{class:'btn small'+(category===name?' primary':''),'aria-pressed':category===name,onclick:()=>{category=name;filterCards();}},name)));
     };
     find.oninput=filterCards;
-    const hero=h('div',{class:'pdf-hero'},
-      h('div',{},h('span',{class:'pdf-eyebrow'},'PRISM PDF STUDIO · PRIVATE BY DESIGN'),h('h2',{},'Every document, beautifully handled.'),h('p',{},'Pick a tool, add your PDFs, make your changes and download. Your files stay on this device.'),h('div',{class:'row wrap'},h('a',{class:'btn primary',href:'#sign'},'Fill & sign ↗'),h('a',{class:'btn',href:'#img2pdf'},'Images to PDF ↗'))),
-      h('div',{class:'pdf-hero-art','aria-hidden':'true'},h('span',{},'PDF'),h('i'),h('i'),h('i'),h('b',{},'✦')));
-    const steps=h('div',{class:'pdf-steps','aria-label':'PDF workflow'},h('span',{},'01  Choose a tool'),h('span',{},'02  Add files'),h('span',{},'03  Download'));
     run.onclick = async () => {
       if (busy) return; busy = true; controls.disabled = true; cards.querySelectorAll('button').forEach(c => c.disabled = true); run.disabled = true;
       urls.forEach(URL.revokeObjectURL); urls = []; output.replaceChildren(); state.dataset.error = ''; state.textContent = 'Working locally…';
@@ -146,7 +142,9 @@
       finally { busy = false; controls.disabled = false; cards.querySelectorAll('button').forEach(c => c.disabled = false); drawFiles(); }
     };
     controls.append(h('div', { class: 'row wrap studio-heading' }, title, summary), subtitle, drop, list, settings, h('div', { class: 'row wrap studio-actions' }, run, h('button', { class: 'btn ghost', onclick: () => { if (busy) return; files = []; drawFiles(); output.replaceChildren(); urls.forEach(URL.revokeObjectURL); urls = []; state.textContent = 'Workspace cleared.'; } }, 'Clear files')));
-    b.append(hero, steps, h('div',{class:'pdf-directory-title row wrap'},h('div',{class:'grow'},h('h2',{},'Find your PDF tool'),h('p',{class:'muted small'},'16 focused tools for everyday document work.')),visible), h('div',{class:'pdf-directory-search'},find),filters,cards,T.card(controls, state, output), h('details', { class: 'studio-limits' }, h('summary', {}, 'Supported files & honest limits'), h('p', {}, 'Works with unencrypted PDFs. PDF editing can invalidate existing digital signatures. A drawn signature is not a certificate-based digital signature. OCR, Office conversion, PDF-to-image rendering, password protection, PDF/A validation and secure redaction are not included. These need additional dedicated engines. Nothing is uploaded.')));
+    const workspace = T.card(controls, state, output); workspace.classList.add('pdf-workspace');
+    const picker = h('aside', { class: 'pdf-picker', 'aria-label': 'Choose a PDF tool' }, h('div', { class: 'row' }, h('h2', { class: 'grow' }, 'Choose a tool'), visible), h('div', { class: 'pdf-directory-search' }, find), filters, cards);
+    b.append(h('div', { class: 'pdf-layout' }, workspace, picker), h('details', { class: 'studio-limits' }, h('summary', {}, 'Supported files and limits'), h('p', {}, 'Works with unencrypted PDFs. PDF editing can invalidate existing digital signatures. A drawn signature is not a certificate-based digital signature. OCR, Office conversion, PDF-to-image rendering, password protection, PDF/A validation and secure redaction are not included. These need additional dedicated engines. Nothing is uploaded.')));
     configure(); filterCards(); drawFiles();
   } });
 })();
