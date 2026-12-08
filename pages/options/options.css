@@ -38,5 +38,5 @@ body > .wrap { max-width: 860px; margin: 0 auto; padding: 32px 24px 64px; }
   body > .wrap { padding: 20px 16px 48px; }
   .hd h1 { font-size: 24px; }
   .feat .top { gap: 10px; padding: 12px; } .feat .n { display: none; } .feat .cfg .in { padding: 0 12px 14px; }
-  .card .row:has(#siteIn) { flex-wrap: wrap; } .card .row:has(#siteIn) .btn { width: 100%; }
+  .card .row:has(#siteIn), .card .row:has(#exp) { flex-wrap: wrap; } .card .row:has(#siteIn) .btn { width: 100%; }
 }
