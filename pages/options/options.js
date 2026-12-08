@@ -49,7 +49,7 @@ async function access() {
 function field(f, c) {
   const val = S.cfg[f.id][c.k];
   const set = async (v) => { S.cfg[f.id][c.k] = v; await save(); toast('Saved'); };
-  if (c.type === 'bool') return h('div', { class: 'row', style: { marginTop: '8px' } }, UI.switchEl(!!val, set), h('span', { class: 'small' }, c.label));
+  if (c.type === 'bool') return h('div', { class: 'row', style: { marginTop: '8px' } }, UI.switchEl(!!val, set, c.label), h('span', { class: 'small' }, c.label));
   let inp;
   if (c.type === 'list') { inp = h('textarea', { rows: Math.min(8, Math.max(3, (val || []).length + 1)) }); inp.value = (val || []).join('\n'); inp.onchange = () => set(inp.value.split('\n').map(x => x.trim()).filter(Boolean)); }
   else { inp = h('input', { type: c.type === 'number' ? 'number' : 'text', step: 'any' }); inp.value = val == null ? '' : val; inp.onchange = () => set(c.type === 'number' ? parseFloat(inp.value) : inp.value); }
@@ -63,11 +63,12 @@ function features() {
     box.append(h('div', { class: 'grp', 'data-g': g }, h('h2', {}, g), h('span', {}, on + ' of ' + groups[g].length + ' on')));
     for (const f of groups[g]) {
       const hasCfg = f.cfg.length || HINT[f.id];
-      const card = h('div', { class: 'feat', 'data-id': f.id, 'data-s': (f.n + ' ' + f.name + ' ' + f.desc + ' ' + g).toLowerCase() });
-      card.append(h('div', { class: 'top', onclick: (e) => { if (e.target.closest('.switch')) return; if (hasCfg) card.classList.toggle('open'); } },
+      const card = h('div', { class: 'feat' + (hasCfg ? ' has-cfg' : ''), 'data-id': f.id, 'data-s': (f.n + ' ' + f.name + ' ' + f.desc + ' ' + g).toLowerCase() });
+      const toggle = (top) => { card.classList.toggle('open'); top.setAttribute('aria-expanded', card.classList.contains('open')); };
+      card.append(h('div', { class: 'top', role: hasCfg ? 'button' : null, tabindex: hasCfg ? 0 : null, 'aria-expanded': hasCfg ? 'false' : null, onclick: (e) => { if (e.target.closest('.switch')) return; if (hasCfg) toggle(e.currentTarget); }, onkeydown: (e) => { if (hasCfg && e.target === e.currentTarget && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); toggle(e.currentTarget); } } },
         h('span', { class: 'n' }, String(f.n)), h('div', { class: 'grow' }, h('div', { class: 'name' }, f.name), h('div', { class: 'd' }, f.desc)),
-        hasCfg ? h('span', { class: 'chev' }, '›') : null,
-        UI.switchEl(!!S.on[f.id], async (v) => { S.on[f.id] = v; await save(); toast(f.name + (v ? ' on' : ' off')); })));
+        hasCfg ? h('span', { class: 'chev', 'aria-hidden': 'true' }, '›') : null,
+        UI.switchEl(!!S.on[f.id], async (v) => { S.on[f.id] = v; await save(); toast(f.name + (v ? ' on' : ' off')); }, f.name)));
       if (hasCfg) card.append(h('div', { class: 'cfg' }, h('div', {}, h('div', { class: 'in' }, HINT[f.id] ? h('p', { class: 'muted small', html: HINT[f.id] }) : null, f.cfg.map(c => field(f, c))))));
       box.append(card);
     }

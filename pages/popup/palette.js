@@ -28,7 +28,8 @@
       for (const a of g.PRISM_ACTIONS || []) {
         if (a.feature !== 'core' && !on(a.feature)) continue;
         if (a.page && !ctx.page) continue;
-        const s = score(a.label + ' ' + a.feature, lq); if (s) out.push({ kind: 'action', title: a.label, sub: 'PRISM action', action: a, s });
+        const grp = g.Palette.groupOf(a.feature);
+        const s = score(a.label + ' ' + a.feature + ' ' + grp, lq); if (s) out.push({ kind: 'action', title: a.label, sub: g.Palette.descOf(a.feature), action: a, s });
       }
       // your quick-link apps (4) always rank above actions
       if (on('quicklinks')) {
@@ -60,28 +61,43 @@
       if (item.action) { const r = await item.action.run(ctx); if (r && r.error) return r.error; return item.action.done ? item.action.done(r) : (typeof r === 'string' ? r : 'Done'); }
     },
     fav, QUICKLINKS,
+    /* the registry group of a feature, used as the one-line description of an action */
+    groupOf(id) { const f = (g.PRISM_FEATURES || []).find(x => x.id === id); return f ? f.group : 'PRISM'; },
+    descOf(id) { const f = (g.PRISM_FEATURES || []).find(x => x.id === id); return f ? f.desc : 'Built into PRISM'; },
     /* wires an <input> + <ul> into a keyboard-driven palette */
     bind(input, list, settings, ctxFn, onDone) {
       let items = [], sel = 0, seq = 0;
+      const KIND = { calc: 'Copy', search: 'Search', app: 'App', tab: 'Tab', bookmark: 'Bookmark', history: 'History', action: 'Action', web: 'Web' };
+      const glyph = { calc: '=', action: '›', web: '↗', search: '↗' };
+      list.setAttribute('role', 'listbox'); if (!list.id) list.id = 'palette-results';
+      input.setAttribute('role', 'combobox'); input.setAttribute('aria-controls', list.id); input.setAttribute('aria-autocomplete', 'list');
       const draw = () => {
         list.innerHTML = '';
         items.forEach((it, i) => {
-          const li = UI.h('li', { class: i === sel ? 'sel' : '', onmousedown: (e) => { e.preventDefault(); sel = i; go(e.ctrlKey || e.metaKey); } },
-            it.icon ? UI.h('img', { src: it.icon, alt: '', onerror: (e) => e.target.style.visibility = 'hidden' }) : UI.h('span', { style: { width: '16px', textAlign: 'center', color: 'var(--ink3)' } }, it.kind === 'calc' ? '=' : it.kind === 'action' ? '◆' : '↗'),
+          const li = UI.h('li', { id: list.id + '-' + i, role: 'option', 'aria-selected': i === sel ? 'true' : 'false', class: i === sel ? 'sel' : '', onmousedown: (e) => { e.preventDefault(); sel = i; go(e.ctrlKey || e.metaKey); }, onmousemove: () => { if (sel !== i) { sel = i; mark(); } } },
+            it.icon ? UI.h('img', { src: it.icon, alt: '', onerror: (e) => e.target.style.visibility = 'hidden' }) : UI.h('span', { class: 'gl', 'aria-hidden': 'true' }, glyph[it.kind] || '↗'),
             UI.h('div', { class: 'grow' }, UI.h('div', { class: 'tt' }, it.title), it.sub ? UI.h('div', { class: 'u' }, it.sub) : null),
-            UI.h('span', { class: 'k' }, it.kind));
+            it.kind === 'action' ? null : UI.h('span', { class: 'k' }, KIND[it.kind] || it.kind));
           list.append(li);
         });
-        const s = list.children[sel]; if (s) s.scrollIntoView({ block: 'nearest' });
+        mark();
+      };
+      const mark = () => {
+        [...list.children].forEach((li, i) => { li.classList.toggle('sel', i === sel); li.setAttribute('aria-selected', i === sel ? 'true' : 'false'); });
+        const s = list.children[sel];
+        if (s) { input.setAttribute('aria-activedescendant', s.id); s.scrollIntoView({ block: 'nearest' }); } else input.removeAttribute('aria-activedescendant');
+        input.setAttribute('aria-expanded', items.length ? 'true' : 'false');
       };
       const go = async (bg) => { const it = items[sel]; if (!it) return; const ctx = await ctxFn(); const r = await Palette.run(it, ctx, bg || ctx.newTabDefault); onDone && onDone(r, it); };
       input.addEventListener('input', async () => { const my = ++seq; const r = await Palette.search(input.value, settings, await ctxFn()); if (my !== seq) return; items = r; sel = 0; draw(); });
       input.addEventListener('keydown', (e) => {
-        if (e.key === 'ArrowDown') { sel = Math.min(sel + 1, items.length - 1); draw(); e.preventDefault(); }
-        else if (e.key === 'ArrowUp') { sel = Math.max(sel - 1, 0); draw(); e.preventDefault(); }
+        if (e.key === 'ArrowDown') { sel = Math.min(sel + 1, items.length - 1); mark(); e.preventDefault(); }
+        else if (e.key === 'ArrowUp') { sel = Math.max(sel - 1, 0); mark(); e.preventDefault(); }
         else if (e.key === 'Enter') { e.preventDefault(); go(e.ctrlKey || e.metaKey); }
         else if (e.key === 'Escape') { input.value = ''; items = []; draw(); }
       });
+      /* lets a page show its own list (e.g. a category) with the same keyboard handling */
+      return { show(list2) { seq++; items = list2; sel = 0; draw(); }, clear() { seq++; items = []; draw(); } };
     },
   };
 })(self);
