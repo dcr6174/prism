@@ -3,16 +3,32 @@
 <link rel="stylesheet" href="../../shared/ui.css"><link rel="stylesheet" href="../newtab/newtab.css"><link rel="stylesheet" href="popup.css"></head>
 <body>
   <div class="pp">
-    <header class="pp-header"><div class="row pp-brand"><img class="logo" src="../../assets/icons/logo.svg" alt=""><strong>PRISM</strong><span class="grow"></span><span class="pp-label">YOUR TOOLKIT</span></div><h1>What can we do?</h1><p class="muted small">Tools for this page and everything else, one search away.</p></header><div class="pp-search"><span aria-hidden="true">⌕</span><input id="q" type="search" placeholder="Search actions, tabs, pages…" aria-label="Search PRISM" autocomplete="off"><kbd>Alt K</kbd></div>
-    <ul id="results" class="results"></ul>
-    <nav class="tabs" id="tabs" aria-label="Popup sections"><button data-t="home" class="on" aria-selected="true">Home</button><button data-t="page" aria-selected="false">Page</button><button data-t="focus" aria-selected="false">Focus</button><button data-t="notes" aria-selected="false">Notes</button><button data-t="accounts" aria-selected="false">Accounts</button></nav>
-    <section data-p="home" id="home"></section><section data-p="page" hidden id="page"></section>
-    <section data-p="focus" hidden id="focus"></section>
-    <section data-p="notes" hidden id="notes"></section>
-    <section data-p="accounts" hidden id="accounts"></section>
-    <footer class="row small faint"><a href="#" id="opt">⚙ Settings</a><span class="grow"></span><span id="featureCount"></span><a href="#" id="tools">All tools ↗</a></footer>
+    <header class="pp-top">
+      <img class="logo" src="../../assets/icons/logo.svg" alt=""><strong class="pp-name">PRISM</strong>
+      <span class="grow"></span>
+      <a href="#" id="tools" class="pp-icon-btn" title="All tools" aria-label="Open all tools"><i data-icon="grid"></i></a>
+      <a href="#" id="opt" class="pp-icon-btn" title="Settings" aria-label="Open settings"><i data-icon="settings"></i></a>
+    </header>
+    <label class="pp-search" for="q"><i data-icon="search"></i><input id="q" type="search" placeholder="Search tools, tabs, bookmarks" aria-label="Search PRISM" autocomplete="off" spellcheck="false"><kbd>Alt K</kbd></label>
+
+    <div id="searchView" class="pp-searchview" hidden>
+      <div class="pp-cathead" id="catHead" hidden><button class="pp-icon-btn" id="catBack" type="button" aria-label="Back"><i data-icon="back"></i></button><strong id="catName"></strong><span class="grow"></span><span class="faint small" id="catCount"></span></div>
+      <ul id="results" class="results" aria-label="Results"></ul>
+      <p class="pp-keys" aria-hidden="true"><kbd>↑</kbd><kbd>↓</kbd> move <kbd>Enter</kbd> run <kbd>Ctrl</kbd>+<kbd>Enter</kbd> new tab <kbd>Esc</kbd> clear</p>
+    </div>
+
+    <div id="browseView">
+      <div class="tabs" id="tabs" role="tablist" aria-label="Popup sections">
+        <button role="tab" data-t="home" class="on" aria-selected="true" aria-controls="home">Start</button><button role="tab" data-t="page" aria-selected="false" aria-controls="page">This page</button><button role="tab" data-t="focus" aria-selected="false" aria-controls="focus">Focus</button><button role="tab" data-t="notes" aria-selected="false" aria-controls="notes">Notes</button><button role="tab" data-t="accounts" aria-selected="false" aria-controls="accounts">Accounts</button>
+      </div>
+      <section role="tabpanel" data-p="home" id="home"></section>
+      <section role="tabpanel" data-p="page" hidden id="page"></section>
+      <section role="tabpanel" data-p="focus" hidden id="focus"></section>
+      <section role="tabpanel" data-p="notes" hidden id="notes"></section>
+      <section role="tabpanel" data-p="accounts" hidden id="accounts"></section>
+    </div>
+    <footer class="pp-foot"><i data-icon="lock" data-size="14"></i><span>Local only. No accounts, no tracking.</span><span class="grow"></span><span id="featureCount"></span></footer>
   </div>
   <script src="../../shared/registry.js"></script><script src="../../shared/store.js"></script><script src="../../shared/ui.js"></script>
   <script src="actions.js"></script><script src="palette.js"></script><script src="popup.js"></script>
 </body></html>
-
