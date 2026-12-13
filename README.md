@@ -2,7 +2,9 @@
 
 160 small browser tools in one colorful Chrome extension. New tab, command palette, tab tools, a real site blocker, job-hunt helpers, a QA kit, PDF and image tools, a screen recorder and more.
 
-Everything stays on your computer. No account, no server, no tracking, no paid API.
+Start with the command palette (**Alt+K**). Enter `1,250.25 lakh` to convert a grouped amount. The numeric result is 125,025,000. On sites where you enable the lakh converter, selecting `12,50,000` should show 12.5 lakh.
+
+Settings are stored locally. Some optional tools contact external services when you enable them. No account is required. Run `node --test tests/*.test.cjs` in a shell that expands wildcards to check the local helpers.
 
 ![New tab, dark](docs/screenshots/newtab-dark.png)
 

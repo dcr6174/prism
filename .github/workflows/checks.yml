@@ -15,5 +15,5 @@ jobs:
           find background content pages shared tests -type f \( -name '*.js' -o -name '*.cjs' \) | while read -r file; do node --check "$file"; done
       - name: Validate manifest
         run: node -e "const m=require('./manifest.json'); if(m.manifest_version!==3) process.exit(1)"
-      - name: Verify generated PDF operations
-        run: node --test tests/pdf-engine.test.cjs
+      - name: Check grouped amounts and generated PDF operations
+        run: node --test tests/*.test.cjs

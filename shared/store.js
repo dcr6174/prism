@@ -60,7 +60,7 @@
     return parts.join(' = ');
   };
   U.parseAmount = (s) => {
-    s = String(s).toLowerCase().replace(/[,₹$\s]|rs\.?|inr/g, ' ').trim();
+    s = String(s).toLowerCase().replace(/(\d),(?=\d)/g, '$1').replace(/[₹$\s]|rs\.?|inr/g, ' ').trim();
     const m = s.match(/(-?\d+(?:\.\d+)?)\s*(crore|cr|lakh|lac|l|million|mn|m|billion|bn|k|thousand)?/);
     if (!m) return NaN;
     const mul = { crore: 1e7, cr: 1e7, lakh: 1e5, lac: 1e5, l: 1e5, million: 1e6, mn: 1e6, m: 1e6, billion: 1e9, bn: 1e9, k: 1e3, thousand: 1e3 }[m[2]] || 1;
