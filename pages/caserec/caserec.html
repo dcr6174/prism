@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en" data-theme="auto"><head><meta charset="utf-8"><title>Test case · PRISM</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="../../shared/ui.css"><link rel="stylesheet" href="caserec.css"></head>
+<body>
+  <div class="wrap cr">
+    <header class="cr-top">
+      <div class="row wrap cr-idrow">
+        <a class="btn ghost small" href="../tools/tools.html#cases" id="back">← All test cases</a>
+        <span class="pill" id="code">TC</span>
+        <span class="faint small" id="host"></span>
+      </div>
+      <div class="row wrap cr-acts">
+        <button class="btn" id="replay" type="button"><i data-icon="play" data-size="16"></i> Replay in this tab</button>
+        <button class="btn primary" id="pkg" type="button"><i data-icon="file" data-size="16"></i> Download package</button>
+      </div>
+    </header>
+
+    <div class="cr-headline">
+      <label class="sr-only" for="title">Test case title</label>
+      <input id="title" class="cr-title" placeholder="Name this test case" autocomplete="off">
+      <p class="muted small" id="sub"></p>
+    </div>
+
+    <div id="notice" class="cr-notice" role="status" hidden></div>
+    <div id="runbar" class="cr-run" role="status" hidden></div>
+
+    <section id="gone" class="card" hidden>
+      <h2>This case is not saved any more</h2>
+      <p class="muted">It may have been deleted, or PRISM keeps only the last few cases. Your other cases are safe.</p>
+      <p><a class="btn" href="../tools/tools.html#cases">Open saved test cases</a></p>
+    </section>
+
+    <main class="cr-main" id="main" hidden>
+      <section class="card cr-steps">
+        <div class="row cr-steps-h"><h2 class="cr-h">Steps</h2><span class="faint small" id="stepCount"></span></div>
+        <ol id="steplist" class="cr-list"></ol>
+      </section>
+      <section class="card cr-detail" id="detail"></section>
+    </main>
+
+    <div class="cr-cards" id="cards" hidden>
+      <section class="card" id="dataCard"></section>
+      <section class="card" id="metaCard"></section>
+      <section class="card" id="exportCard"></section>
+    </div>
+  </div>
+  <div id="lightbox" class="cr-light" hidden><img alt="Step screenshot, full size"></div>
+  <script src="../../shared/registry.js"></script><script src="../../shared/store.js"></script>
+  <script src="../../shared/qa.js"></script><script src="../../shared/ui.js"></script><script src="caserec.js"></script>
+</body></html>

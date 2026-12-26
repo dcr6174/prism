@@ -87,7 +87,7 @@ function page() {
   const groups = [['Copy', ['Copy page as Markdown', 'Copy Markdown link', 'Copy clean link', 'Copy all links on page', 'Copy bug report block']],
     ['Capture', ['Full-page screenshot', 'QR code for this page', 'Save to reading list (offline copy)', 'Save this job to tracker']],
     ['Read', ['Reader mode', 'Summarise page (on-device AI)', 'Translate selection / page (on-device)', 'Read page aloud']],
-    ['QA', ['Pick element -> Playwright locator', 'Fill form with fake data', 'Accessibility check', 'Performance snapshot', 'Check broken links', 'Show viewport size overlay']],
+    ['QA', ['Record a test case', 'Pick element -> Playwright locator', 'Fill form with fake data', 'Accessibility check', 'Performance snapshot', 'Check broken links', 'Show viewport size overlay']],
     ['Tabs', ['Close duplicate tabs', 'Collapse all tabs into a list', 'Snooze tab 3 hours', 'Group tabs by site']]];
   if (!isPage(TAB)) box.append(h('p', { class: 'muted small' }, 'Page tools work on normal web pages. Tab tools below still work.'));
   for (const [g, labels] of groups) {

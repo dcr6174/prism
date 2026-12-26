@@ -1,4 +1,4 @@
-# All 160 features
+# All 161 features
 
 Every feature has an on/off switch in Settings. "Where" tells you how you reach it.
 
@@ -301,6 +301,12 @@ Every feature has an on/off switch in Settings. "Where" tells you how you reach 
 | 158 | Suspicious-link warning | Warns on lookalike, punycode and shortened links. | On pages |
 | 159 | New-site badge | Tells you when you have never been to a site before. | On pages, Background |
 | 160 | Extension permission audit | Your extensions ranked by risk. | Tools page |
+
+## QA kit
+
+| # | Feature | What it does | Where |
+|---|---|---|---|
+| 161 | Test case recorder | Record a flow: step by step test case, a screenshot per step, a stable locator per element and the data used. Export Markdown, CSV or a zip; replay with the same data. | Popup / Alt+K, Tools page |
 
 
 

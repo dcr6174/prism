@@ -9,12 +9,16 @@ manifest.json            MV3. No host permissions at install; <all_urls> is opti
 shared/registry.js       The list of all features: number, id, name, group, where, default on/off, settings (cfg).
 shared/store.js          PrismStore (chrome.storage.local helpers) and PrismU (math, lakh/crore, URL helpers).
 shared/ui.css, ui.js     The one design system for extension pages. Inter font, light/dark via data-theme.
+shared/qa.js             QA engine: roles, accessible names, the locator ladder, field typing, dataset and the
+                         test case exports. Used by 53 (picker), 55 (filler) and 161 (recorder).
 background/sw.js         Service worker. Imports core.js then focus.js, tabs.js, tools.js.
 background/core.js       BG.def(id, spec) plugin host: msg handlers, menus, alarms, commands, tab events.
+background/caserec.js    Test case recorder: the live recording, one screenshot per step, saved cases, replay.
 content/core.js          window.__prism (P): P.def(id, spec), shadow-DOM UI (toast, panel, tip), helpers.
 content/features/<id>.js One file per page feature. Loaded on allowed sites, or on demand for popup actions.
 content/boot.js          Runs each enabled feature's run() when its sites match.
 pages/newtab|popup|options|tools|blocked|intent   Extension pages.
+pages/caserec/           The test case studio (steps, screenshots, locators, data, export, replay).
 pages/popup/actions.js   PRISM_ACTIONS: every palette action, tied to a feature id.
 lib/                     Vendored libraries (see THIRD_PARTY_NOTICES.md). Do not edit.
 ```
@@ -43,4 +47,9 @@ lib/                     Vendored libraries (see THIRD_PARTY_NOTICES.md). Do not
 
 ## Testing
 
-There is no test runner in the repo yet. The v0.1 checks were a local puppeteer harness that loads a copy of the extension with `<all_urls>` granted, opens a test page, runs every page action, opens every Tools section, and fails on any page or service-worker error. Before calling a feature done, load it unpacked and use it on a real site.
+`npm install` once (jsdom for the DOM checks, playwright-core for the browser harness), then:
+
+- `node --test tests/*.test.cjs` — the QA engine: locator ladder, accessible names, dataset, exports, zip.
+- `xvfb-run -a node tests/e2e/run.mjs` — loads a copy of the extension with `<all_urls>` granted, records a flow on `tests/fixtures/app.html`, exports it to `examples/sign-in-flow/`, replays it, runs the locator picker, form filler, accessibility and bug-report features, opens every extension page, and fails on any page or service-worker error. It writes the screenshots in `docs/screenshots/caserec-*.png`.
+
+Before calling a feature done, load it unpacked and use it on a real site.

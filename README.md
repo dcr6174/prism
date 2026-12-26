@@ -1,10 +1,10 @@
 # PRISM
 
-160 small browser tools in one colorful Chrome extension. New tab, command palette, tab tools, a real site blocker, job-hunt helpers, a QA kit, PDF and image tools, a screen recorder and more.
+161 small browser tools in one colorful Chrome extension. New tab, command palette, tab tools, a real site blocker, job-hunt helpers, a QA kit, PDF and image tools, a screen recorder and more.
 
 Start with the command palette (**Alt+K**). Enter `1,250.25 lakh` to convert a grouped amount. The numeric result is 125,025,000. On sites where you enable the lakh converter, selecting `12,50,000` should show 12.5 lakh.
 
-Settings are stored locally. Some optional tools contact external services when you enable them. No account is required. Run `node --test tests/*.test.cjs` in a shell that expands wildcards to check the local helpers.
+Settings are stored locally. Some optional tools contact external services when you enable them. No account is required. Run `npm install` once, then `node --test tests/*.test.cjs` to check the local helpers, and `xvfb-run -a node tests/e2e/run.mjs` to record a flow in a real Chrome, export it and replay it (Chrome for Testing or Chromium; branded Chrome no longer accepts `--load-extension`).
 
 ![New tab, dark](docs/screenshots/newtab-dark.png)
 
@@ -27,7 +27,7 @@ Full list: [docs/FEATURES.md](docs/FEATURES.md).
 - **Focus**: a blocker that stops the page before it loads, schedules, daily time allowance, lockdown mode, Pomodoro on the toolbar icon, "why are you here?" prompt, time dashboard, feed hider, scroll stopper, grayscale sites.
 - **AI without keys**: uses Chrome's on-device AI (Gemini Nano, Translator) when your Chrome has it. When it does not, PRISM opens ChatGPT, Claude or Gemini in a new tab with your text already filled in. You pick the chat in Settings.
 - **Reading**: reader mode, page to Markdown, tables to CSV, reading list with an offline copy, highlights that come back when you revisit, recipe mode, real publish date, read aloud.
-- **QA / dev kit**: bug report with console errors, Playwright locator picker, fake-data form filler, right-click test strings, JSON viewer, cookie and localStorage editor, ruler, colour picker, broken-link check, accessibility and speed checks.
+- **QA / dev kit**: test case recorder (steps, screenshots, locators and the data used, exportable and replayable), bug report with console errors, Playwright locator picker, fake-data form filler, right-click test strings, JSON viewer, cookie and localStorage editor, ruler, colour picker, broken-link check, accessibility and speed checks.
 - **Job hunt**: save a job in one click, pipeline board with CSV export, keyword highlighter, application autofill from your profile, filter promoted/applied jobs on LinkedIn, Naukri and Indeed, job age and applicant count on LinkedIn.
 - **Files and capture**: full-page screenshot with arrows/boxes/blur, PDF Studio (16 local operations including merge, split, reorder, crop, page numbers, watermark, resize, flatten forms and attach files), fill and sign a PDF, images to PDF, compress an image under 200 KB, screen recorder with mic and webcam bubble (download as MP4), "save the last 30 seconds" replay buffer, video to GIF. All done in the browser; nothing is uploaded.
 - **India daily life**: lakh/crore ↔ million on any number you select, PAN/Aadhaar/phone masking before screenshots, IRCTC passenger fill (you still solve the captcha and press every button).
@@ -56,6 +56,50 @@ The Settings page opens by itself the first time.
 4. Select a number like `12,50,000` on a page (with that site allowed) to see it in lakh and million.
 
 Turn anything off in Settings. Every feature has its own switch and its own settings, and there is a search box.
+
+## Test case recorder
+
+Record a flow once on your own app and get both halves of a test case: the steps with a screenshot and a stable locator, and the data that was typed into each field.
+
+![Recorder running on the demo app](docs/screenshots/caserec-recording.png)
+
+1. Open your app, press **Alt+K**, type `record a test case` and press Enter. The PRISM bar appears at the bottom left.
+2. Click and type the flow. Each click and each field becomes one step, with a screenshot and the most stable locator PRISM can find. Hover an element while recording to see which locator it will use.
+3. Press **Stop**. The case opens in the studio: fix the expected results, rename the data variables, then export.
+
+| Studio | At 390px | After a replay |
+|---|---|---|
+| ![Studio](docs/screenshots/caserec-studio.png) | ![Studio at phone width](docs/screenshots/caserec-studio-mobile.png) | ![Replay result](docs/screenshots/caserec-replay.png) |
+
+**What a step holds.** The action, an expected result (pre-filled from what the page actually did), the data used as a named variable, the locator ladder, a screenshot with the element boxed, and a warning when the element is not stable.
+
+**Locators, most stable first.** PRISM tries each rung and keeps the first one that matches exactly one element:
+
+| # | Strategy | Example |
+|---|---|---|
+| 1 | test attribute | `getByTestId('signin-email')` |
+| 2 | hand-written id | `#password` |
+| 3 | label | `getByLabel('Email address')` |
+| 4 | name attribute | `input[name="email"]` |
+| 5 | role + accessible name | `getByRole('button', { name: 'Sign in' })` |
+| 6 | text | `getByText('Forgot password?')` |
+| 7 | CSS path | `div.card > form > div.field:nth-of-type(1) > input` |
+
+Ids that look generated (`react-1x9f2k`, `:r7:`, hex blobs, long digit runs) and hashed classes are skipped, because the next build changes them. When only a CSS path matches, the step is marked low confidence and the export says so: that is the element that needs a `data-testid`.
+
+**Export.** One zip with `testcase.md`, `testcase.csv`, `testdata.csv`, `steps.json` and one screenshot per step. The markdown is the handover document; the CSV is one row per step for TestRail, Zephyr or a spreadsheet. Passwords and one-time codes are masked in both unless you tick "Include hidden values".
+
+**Replay.** "Replay in this tab" walks the recorded steps with the current dataset. Change a value in the table first and the same steps run with the new data. Each step reports pass or fail with the reason, for example `Element not found: button "Create ticket" (getByTestId('create-ticket'))`.
+
+Example output, recorded on [tests/fixtures/app.html](tests/fixtures/app.html): [examples/sign-in-flow](examples/sign-in-flow).
+
+**Limits, honestly.**
+
+- Screenshots need **All sites** access in Settings (Chrome's `captureVisibleTab` requires it) or a recording started from the toolbar button. Without it the steps still record with no screenshots, and the studio says why.
+- Chrome for Android does not run extensions, so recording is desktop only. The studio and the exported document open fine at phone width.
+- An element inside a page's own shadow root is recorded as its host element, with a note on the step.
+- Replay uses the recorded locator ladder, not Playwright's auto-waiting: it waits up to 6 seconds for an element, then fails that step and stops.
+- Chrome allows about two visible-tab captures a second, so a very fast flow can lose a screenshot. The step says so.
 
 ## Permissions, in plain words
 

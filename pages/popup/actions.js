@@ -63,6 +63,9 @@
   a('bugreport', 'Copy bug report block', tab('bugreport', 'copy'), { page: true });
   a('locator', 'Pick element -> Playwright locator', tab('locator', 'pick'), { page: true, close: true });
   a('formfill', 'Fill form with fake data', tab('formfill', 'fill'), { page: true });
+  a('caserec', 'Record a test case', msg('caserec:start'), { page: true, close: true, done: (r) => (r && r.error) ? r.error : 'Recording. Press Stop in the page bar when you are done.' });
+  a('caserec', 'Stop recording and open the case', msg('caserec:stop'), { page: true, done: (r) => (r && r.error) ? r.error : 'Case saved' });
+  a('caserec', 'Open saved test cases', tool('cases'));
   a('testdata', 'Edge-case test data', tool('testdata'));
   a('jsonview', 'JSON viewer', tool('json'));
   a('storageview', 'Cookies + storage editor', tool('storage'), { page: true, pass: true });

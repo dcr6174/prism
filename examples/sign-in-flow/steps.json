@@ -1,0 +1,522 @@
+{
+  "code": "TC-001",
+  "title": "Support desk · demo app",
+  "priority": "High",
+  "type": "Functional",
+  "url": "http://127.0.0.1:8123/tests/fixtures/app.html",
+  "browser": "Chrome 159 on Linux · 1440×900",
+  "recorded_at": "2026-12-26T04:30:55.588Z",
+  "author": "",
+  "dataset": [
+    {
+      "variable": "emailAddress",
+      "value": "qa.tester@example.com",
+      "sensitive": false,
+      "used_in": [
+        2
+      ]
+    },
+    {
+      "variable": "password",
+      "value": null,
+      "sensitive": true,
+      "used_in": [
+        3
+      ]
+    },
+    {
+      "variable": "subject",
+      "value": "Printer jams on the third page",
+      "sensitive": false,
+      "used_in": [
+        6
+      ]
+    },
+    {
+      "variable": "priority",
+      "value": "high",
+      "sensitive": false,
+      "used_in": [
+        7
+      ]
+    },
+    {
+      "variable": "details",
+      "value": "Reproduced twice on the office printer, paper tray two.",
+      "sensitive": false,
+      "used_in": [
+        8
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "action": "navigate",
+      "at": 1798259455595,
+      "url": "http://127.0.0.1:8123/tests/fixtures/app.html",
+      "action_text": "Open /tests/fixtures/app.html",
+      "test_data": null,
+      "expected": "The page opens at /tests/fixtures/app.html",
+      "locator": null,
+      "screenshot": null
+    },
+    {
+      "step": 2,
+      "action": "fill",
+      "at": 1798259456556,
+      "url": "http://127.0.0.1:8123/tests/fixtures/app.html",
+      "action_text": "Enter the test data in textbox \"Email address\"",
+      "test_data": {
+        "variable": "emailAddress",
+        "value": "qa.tester@example.com",
+        "sensitive": false,
+        "label": ""
+      },
+      "expected": "The field holds \"qa.tester@example.com\"",
+      "locator": {
+        "primary": "getByTestId('signin-email')",
+        "strategy": "test id",
+        "confidence": "high",
+        "css": "div.card > form > div.field:nth-of-type(1) > input",
+        "xpath": "/html/body/main/section[1]/div/form/div[1]/input",
+        "candidates": [
+          {
+            "confidence": "high",
+            "label": "data-testid=\"signin-email\"",
+            "playwright": "getByTestId('signin-email')",
+            "selector": "[data-testid=\"signin-email\"]",
+            "strategy": "test id",
+            "unique": true
+          },
+          {
+            "confidence": "high",
+            "label": "#email",
+            "playwright": "locator('#email')",
+            "selector": "#email",
+            "strategy": "id",
+            "unique": true
+          },
+          {
+            "confidence": "high",
+            "label": "Email address",
+            "playwright": "getByLabel('Email address')",
+            "selector": "label:Email address",
+            "strategy": "label",
+            "unique": true
+          },
+          {
+            "confidence": "high",
+            "label": "name=\"email\"",
+            "playwright": "locator('input[name=\"email\"]')",
+            "selector": "input[name=\"email\"]",
+            "strategy": "name attribute",
+            "unique": true
+          },
+          {
+            "confidence": "high",
+            "label": "textbox \"Email address\"",
+            "playwright": "getByRole('textbox', { name: 'Email address' })",
+            "selector": "textbox:Email address",
+            "strategy": "role + name",
+            "unique": true
+          },
+          {
+            "confidence": "low",
+            "label": "div.card > form > div.field:nth-of-type(1) > input",
+            "playwright": "locator('div.card > form > div.field:nth-of-type(1) > input')",
+            "selector": "div.card > form > div.field:nth-of-type(1) > input",
+            "strategy": "css path",
+            "unique": true
+          }
+        ]
+      },
+      "screenshot": "screenshots/step-02.jpg"
+    },
+    {
+      "step": 3,
+      "action": "fill",
+      "at": 1798259457469,
+      "url": "http://127.0.0.1:8123/tests/fixtures/app.html",
+      "action_text": "Enter the test data in textbox \"Password\"",
+      "test_data": {
+        "variable": "password",
+        "value": null,
+        "sensitive": true,
+        "label": ""
+      },
+      "expected": "The field keeps the value entered",
+      "locator": {
+        "primary": "locator('#password')",
+        "strategy": "id",
+        "confidence": "high",
+        "css": "div.field:nth-of-type(2) > input",
+        "xpath": "/html/body/main/section[1]/div/form/div[2]/input",
+        "candidates": [
+          {
+            "confidence": "high",
+            "label": "#password",
+            "playwright": "locator('#password')",
+            "selector": "#password",
+            "strategy": "id",
+            "unique": true
+          },
+          {
+            "confidence": "high",
+            "label": "Password",
+            "playwright": "getByLabel('Password')",
+            "selector": "label:Password",
+            "strategy": "label",
+            "unique": true
+          },
+          {
+            "confidence": "high",
+            "label": "name=\"password\"",
+            "playwright": "locator('input[name=\"password\"]')",
+            "selector": "input[name=\"password\"]",
+            "strategy": "name attribute",
+            "unique": true
+          },
+          {
+            "confidence": "high",
+            "label": "textbox \"Password\"",
+            "playwright": "getByRole('textbox', { name: 'Password' })",
+            "selector": "textbox:Password",
+            "strategy": "role + name",
+            "unique": true
+          },
+          {
+            "confidence": "low",
+            "label": "div.field:nth-of-type(2) > input",
+            "playwright": "locator('div.field:nth-of-type(2) > input')",
+            "selector": "div.field:nth-of-type(2) > input",
+            "strategy": "css path",
+            "unique": true
+          }
+        ]
+      },
+      "screenshot": "screenshots/step-03.jpg"
+    },
+    {
+      "step": 4,
+      "action": "click",
+      "at": 1798259457905,
+      "url": "http://127.0.0.1:8123/tests/fixtures/app.html",
+      "action_text": "Click button \"Sign in\"",
+      "test_data": null,
+      "expected": "Heading \"Open tickets\" is displayed",
+      "locator": {
+        "primary": "getByTestId('signin-submit')",
+        "strategy": "test id",
+        "confidence": "high",
+        "css": "div.row:nth-of-type(3) > button.btn.primary",
+        "xpath": "/html/body/main/section[1]/div/form/div[3]/button",
+        "candidates": [
+          {
+            "confidence": "high",
+            "label": "data-testid=\"signin-submit\"",
+            "playwright": "getByTestId('signin-submit')",
+            "selector": "[data-testid=\"signin-submit\"]",
+            "strategy": "test id",
+            "unique": true
+          },
+          {
+            "confidence": "high",
+            "label": "button \"Sign in\"",
+            "playwright": "getByRole('button', { name: 'Sign in' })",
+            "selector": "button:Sign in",
+            "strategy": "role + name",
+            "unique": true
+          },
+          {
+            "confidence": "low",
+            "label": "div.row:nth-of-type(3) > button.btn.primary",
+            "playwright": "locator('div.row:nth-of-type(3) > button.btn.primary')",
+            "selector": "div.row:nth-of-type(3) > button.btn.primary",
+            "strategy": "css path",
+            "unique": true
+          }
+        ]
+      },
+      "screenshot": "screenshots/step-04.jpg"
+    },
+    {
+      "step": 5,
+      "action": "click",
+      "at": 1798259458851,
+      "url": "http://127.0.0.1:8123/tests/fixtures/app.html",
+      "action_text": "Click button \"New ticket\"",
+      "test_data": null,
+      "expected": "A dialog opens: \"New ticket\"",
+      "locator": {
+        "primary": "getByTestId('new-ticket')",
+        "strategy": "test id",
+        "confidence": "high",
+        "css": "div.row:nth-of-type(1) > button.btn.primary",
+        "xpath": "/html/body/main/section[2]/div[1]/button",
+        "candidates": [
+          {
+            "confidence": "high",
+            "label": "data-testid=\"new-ticket\"",
+            "playwright": "getByTestId('new-ticket')",
+            "selector": "[data-testid=\"new-ticket\"]",
+            "strategy": "test id",
+            "unique": true
+          },
+          {
+            "confidence": "high",
+            "label": "#new-ticket",
+            "playwright": "locator('#new-ticket')",
+            "selector": "#new-ticket",
+            "strategy": "id",
+            "unique": true
+          },
+          {
+            "confidence": "high",
+            "label": "button \"New ticket\"",
+            "playwright": "getByRole('button', { name: 'New ticket' })",
+            "selector": "button:New ticket",
+            "strategy": "role + name",
+            "unique": true
+          },
+          {
+            "confidence": "low",
+            "label": "div.row:nth-of-type(1) > button.btn.primary",
+            "playwright": "locator('div.row:nth-of-type(1) > button.btn.primary')",
+            "selector": "div.row:nth-of-type(1) > button.btn.primary",
+            "strategy": "css path",
+            "unique": true
+          }
+        ]
+      },
+      "screenshot": "screenshots/step-05.jpg"
+    },
+    {
+      "step": 6,
+      "action": "fill",
+      "at": 1798259460266,
+      "url": "http://127.0.0.1:8123/tests/fixtures/app.html",
+      "action_text": "Enter the test data in textbox \"Subject\"",
+      "test_data": {
+        "variable": "subject",
+        "value": "Printer jams on the third page",
+        "sensitive": false,
+        "label": ""
+      },
+      "expected": "The field holds \"Printer jams on the third page\"",
+      "locator": {
+        "primary": "getByLabel('Subject')",
+        "strategy": "label",
+        "confidence": "high",
+        "css": "dialog > form > div.field:nth-of-type(1) > input",
+        "xpath": "/html/body/dialog/form/div[1]/input",
+        "candidates": [
+          {
+            "confidence": "high",
+            "label": "Subject",
+            "playwright": "getByLabel('Subject')",
+            "selector": "label:Subject",
+            "strategy": "label",
+            "unique": true
+          },
+          {
+            "confidence": "high",
+            "label": "name=\"subject\"",
+            "playwright": "locator('input[name=\"subject\"]')",
+            "selector": "input[name=\"subject\"]",
+            "strategy": "name attribute",
+            "unique": true
+          },
+          {
+            "confidence": "high",
+            "label": "textbox \"Subject\"",
+            "playwright": "getByRole('textbox', { name: 'Subject' })",
+            "selector": "textbox:Subject",
+            "strategy": "role + name",
+            "unique": true
+          },
+          {
+            "confidence": "low",
+            "label": "dialog > form > div.field:nth-of-type(1) > input",
+            "playwright": "locator('dialog > form > div.field:nth-of-type(1) > input')",
+            "selector": "dialog > form > div.field:nth-of-type(1) > input",
+            "strategy": "css path",
+            "unique": true
+          }
+        ]
+      },
+      "screenshot": "screenshots/step-06.jpg"
+    },
+    {
+      "step": 7,
+      "action": "select",
+      "at": 1798259460676,
+      "url": "http://127.0.0.1:8123/tests/fixtures/app.html",
+      "action_text": "Select \"High\" in combobox \"Priority\"",
+      "test_data": {
+        "variable": "priority",
+        "value": "high",
+        "sensitive": false,
+        "label": "High"
+      },
+      "expected": "The option \"High\" is selected",
+      "locator": {
+        "primary": "locator('#priority')",
+        "strategy": "id",
+        "confidence": "high",
+        "css": "select",
+        "xpath": "/html/body/dialog/form/div[2]/select",
+        "candidates": [
+          {
+            "confidence": "high",
+            "label": "#priority",
+            "playwright": "locator('#priority')",
+            "selector": "#priority",
+            "strategy": "id",
+            "unique": true
+          },
+          {
+            "confidence": "high",
+            "label": "Priority",
+            "playwright": "getByLabel('Priority')",
+            "selector": "label:Priority",
+            "strategy": "label",
+            "unique": true
+          },
+          {
+            "confidence": "high",
+            "label": "name=\"priority\"",
+            "playwright": "locator('select[name=\"priority\"]')",
+            "selector": "select[name=\"priority\"]",
+            "strategy": "name attribute",
+            "unique": true
+          },
+          {
+            "confidence": "high",
+            "label": "combobox \"Priority\"",
+            "playwright": "getByRole('combobox', { name: 'Priority' })",
+            "selector": "combobox:Priority",
+            "strategy": "role + name",
+            "unique": true
+          },
+          {
+            "confidence": "low",
+            "label": "select",
+            "playwright": "locator('select')",
+            "selector": "select",
+            "strategy": "css path",
+            "unique": true
+          }
+        ]
+      },
+      "screenshot": "screenshots/step-07.jpg"
+    },
+    {
+      "step": 8,
+      "action": "fill",
+      "at": 1798259462087,
+      "url": "http://127.0.0.1:8123/tests/fixtures/app.html",
+      "action_text": "Enter the test data in textbox \"Details\"",
+      "test_data": {
+        "variable": "details",
+        "value": "Reproduced twice on the office printer, paper tray two.",
+        "sensitive": false,
+        "label": ""
+      },
+      "expected": "The field holds \"Reproduced twice on the office printer, paper tray two.\"",
+      "locator": {
+        "primary": "locator('#details')",
+        "strategy": "id",
+        "confidence": "high",
+        "css": "textarea",
+        "xpath": "/html/body/dialog/form/div[3]/textarea",
+        "candidates": [
+          {
+            "confidence": "high",
+            "label": "#details",
+            "playwright": "locator('#details')",
+            "selector": "#details",
+            "strategy": "id",
+            "unique": true
+          },
+          {
+            "confidence": "high",
+            "label": "Details",
+            "playwright": "getByLabel('Details')",
+            "selector": "label:Details",
+            "strategy": "label",
+            "unique": true
+          },
+          {
+            "confidence": "high",
+            "label": "name=\"details\"",
+            "playwright": "locator('textarea[name=\"details\"]')",
+            "selector": "textarea[name=\"details\"]",
+            "strategy": "name attribute",
+            "unique": true
+          },
+          {
+            "confidence": "high",
+            "label": "textbox \"Details\"",
+            "playwright": "getByRole('textbox', { name: 'Details' })",
+            "selector": "textbox:Details",
+            "strategy": "role + name",
+            "unique": true
+          },
+          {
+            "confidence": "low",
+            "label": "textarea",
+            "playwright": "locator('textarea')",
+            "selector": "textarea",
+            "strategy": "css path",
+            "unique": true
+          }
+        ]
+      },
+      "screenshot": "screenshots/step-08.jpg"
+    },
+    {
+      "step": 9,
+      "action": "click",
+      "at": 1798259462518,
+      "url": "http://127.0.0.1:8123/tests/fixtures/app.html",
+      "action_text": "Click button \"Create ticket\"",
+      "test_data": null,
+      "expected": "Message shown: \"Ticket TKT-1042 created\"",
+      "locator": {
+        "primary": "locator('#create-ticket')",
+        "strategy": "id",
+        "confidence": "high",
+        "css": "div.pagerow.row:nth-of-type(4) > button.btn.primary:nth-of-type(1)",
+        "xpath": "/html/body/dialog/form/div[4]/button[1]",
+        "candidates": [
+          {
+            "confidence": "high",
+            "label": "#create-ticket",
+            "playwright": "locator('#create-ticket')",
+            "selector": "#create-ticket",
+            "strategy": "id",
+            "unique": true
+          },
+          {
+            "confidence": "high",
+            "label": "button \"Create ticket\"",
+            "playwright": "getByRole('button', { name: 'Create ticket' })",
+            "selector": "button:Create ticket",
+            "strategy": "role + name",
+            "unique": true
+          },
+          {
+            "confidence": "low",
+            "label": "div.pagerow.row:nth-of-type(4) > button.btn.primary:nth-of-type(1)",
+            "playwright": "locator('div.pagerow.row:nth-of-type(4) > button.btn.primary:nth-of-type(1)')",
+            "selector": "div.pagerow.row:nth-of-type(4) > button.btn.primary:nth-of-type(1)",
+            "strategy": "css path",
+            "unique": true
+          }
+        ]
+      },
+      "screenshot": "screenshots/step-09.jpg"
+    }
+  ]
+}

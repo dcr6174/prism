@@ -1,0 +1,10 @@
+Case ID,Case Title,Priority,Type,Step #,Action,Test Data,Expected Result,Locator,Locator Strategy,Confidence,Screenshot
+TC-001,Support desk · demo app,High,Functional,1,Open /tests/fixtures/app.html,—,The page opens at /tests/fixtures/app.html,,,,
+TC-001,Support desk · demo app,High,Functional,2,"Enter the test data in textbox ""Email address""","emailAddress = ""qa.tester@example.com""","The field holds ""qa.tester@example.com""",getByTestId('signin-email'),test id,high,screenshots/step-02.jpg
+TC-001,Support desk · demo app,High,Functional,3,"Enter the test data in textbox ""Password""",password = •••••••••• (hidden),The field keeps the value entered,locator('#password'),id,high,screenshots/step-03.jpg
+TC-001,Support desk · demo app,High,Functional,4,"Click button ""Sign in""",—,"Heading ""Open tickets"" is displayed",getByTestId('signin-submit'),test id,high,screenshots/step-04.jpg
+TC-001,Support desk · demo app,High,Functional,5,"Click button ""New ticket""",—,"A dialog opens: ""New ticket""",getByTestId('new-ticket'),test id,high,screenshots/step-05.jpg
+TC-001,Support desk · demo app,High,Functional,6,"Enter the test data in textbox ""Subject""","subject = ""Printer jams on the third page""","The field holds ""Printer jams on the third page""",getByLabel('Subject'),label,high,screenshots/step-06.jpg
+TC-001,Support desk · demo app,High,Functional,7,"Select ""High"" in combobox ""Priority""","priority = ""High""","The option ""High"" is selected",locator('#priority'),id,high,screenshots/step-07.jpg
+TC-001,Support desk · demo app,High,Functional,8,"Enter the test data in textbox ""Details""","details = ""Reproduced twice on the office printer, paper tray two.""","The field holds ""Reproduced twice on the office printer, paper tray two.""",locator('#details'),id,high,screenshots/step-08.jpg
+TC-001,Support desk · demo app,High,Functional,9,"Click button ""Create ticket""",—,"Message shown: ""Ticket TKT-1042 created""",locator('#create-ticket'),id,high,screenshots/step-09.jpg

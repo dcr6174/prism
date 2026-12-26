@@ -1,0 +1,6 @@
+variable,value,sensitive,used_in_steps
+emailAddress,qa.tester@example.com,no,2
+password,,yes,3
+subject,Printer jams on the third page,no,6
+priority,high,no,7
+details,"Reproduced twice on the office printer, paper tray two.",no,8

@@ -22,7 +22,7 @@ const guard = (id, fn) => async (...a) => { await BG.ready; if (!BG.on(id) && id
 /* ---------- helpers ---------- */
 BG.activeTab = async () => (await chrome.tabs.query({ active: true, lastFocusedWindow: true }))[0];
 BG.notify = (title, message, id) => chrome.notifications.create(id || 'prism-' + Date.now(), { type: 'basic', iconUrl: chrome.runtime.getURL('assets/icons/icon128.png'), title, message, priority: 0 });
-BG.contentFiles = () => ['shared/registry.js', 'shared/store.js', 'content/core.js'];
+BG.contentFiles = () => ['shared/registry.js', 'shared/store.js', 'shared/qa.js', 'content/core.js'];
 BG.featureFile = (id) => 'content/features/' + id + '.js';
 BG.extraFiles = { qr: ['lib/qrcode.js'] };
 /* Run a content-feature action on a tab (used by popup / palette / menus; works with activeTab). */

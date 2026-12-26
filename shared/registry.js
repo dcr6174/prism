@@ -82,6 +82,7 @@
   f(63, 'perf', 'Performance snapshot', 'QA / dev kit', 'pop', true, 'Navigation timing, sizes, requests.');
   f(64, 'annotate', 'Screenshot annotate + blur', 'QA / dev kit', 'tool', true, 'Draw, arrow, box, blur.');
   f(65, 'a11y', 'Accessibility checks', 'QA / dev kit', 'pop', true, 'Missing alt, heading outline, low contrast.');
+  f(161, 'caserec', 'Test case recorder', 'QA / dev kit', 'pop cs tool', true, 'Record a flow on your own app: step by step test case, a screenshot per step, a stable locator per element and the data used. Export Markdown or CSV, replay with the same data.', [t('shot', 'A screenshot for every step', true), t('quality', 'Screenshot quality (0.3 to 0.9)', 0.62), t('keep', 'Keep the last N cases', 25)]);
   // JOB-HUNT COPILOT
   f(66, 'jobtracker', 'Job tracker', 'Job-hunt copilot', 'pop tool', true, 'Save a job page in one click, move it through a pipeline.');
   f(67, 'keywords', 'Job keyword highlighter', 'Job-hunt copilot', 'cs', true, 'Highlights your stack on job posts.', [t('words', 'Your keywords', ['Playwright', 'Selenium', 'API testing', 'Postman', 'TypeScript', 'JavaScript', 'Python', 'LLM', 'Azure DevOps', 'Remote']), t('avoid', 'Red-flag words', ['onsite only', 'bond', 'unpaid'])]);

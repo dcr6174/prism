@@ -13,6 +13,8 @@ jobs:
       - name: Check JavaScript syntax
         run: |
           find background content pages shared tests -type f \( -name '*.js' -o -name '*.cjs' \) | while read -r file; do node --check "$file"; done
+      - name: Install test dependencies
+        run: npm ci --no-audit --no-fund
       - name: Validate manifest
         run: node -e "const m=require('./manifest.json'); if(m.manifest_version!==3) process.exit(1)"
       - name: Check grouped amounts and generated PDF operations
